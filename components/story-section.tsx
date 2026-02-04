@@ -133,11 +133,7 @@ export function StorySection() {
       alt: "Palestinian family with children"
     }
     ,
-  
-  
-    
-    // يمكنك إضافة المزيد
-  ]
+    ]
 
   return (
     <section id="story" className="py-20 px-4 bg-muted/30" role="region" aria-labelledby="story-heading">
@@ -210,29 +206,33 @@ export function StorySection() {
 
           {/* 🖼️ Swiper Carousel */}
           <div className="relative">
+            
             <Swiper
-              modules={[Navigation, Pagination]}
-              spaceBetween={20}
-              slidesPerView={1}
-              navigation
-              pagination={{ clickable: true }}
-              color="green"
-              className="rounded-lg overflow-hidden"
-            >
-              {images.map((image, index) => (
-                <SwiperSlide key={index}>
-                  <div className="relative w-full h-[250px] md:h-[300px]">
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      fill
-                      className="object-cover rounded-lg"
-                      sizes="(max-width: 768px) 100vw, 400px"
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+  modules={[Navigation, Pagination]}
+  spaceBetween={20}
+  slidesPerView={1}
+  navigation
+  pagination={{ clickable: true }}
+  dir="rtl"          // <- هذا مهم جداً للغة العربية
+  className="rounded-lg overflow-hidden"
+>
+  {images.map((image, index) => (
+    <SwiperSlide key={index}>
+      <div className="relative w-full h-[250px] md:h-[300px]">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          className="object-cover rounded-lg"
+          sizes="(max-width: 768px) 100vw, 400px"
+        />
+      </div>
+    </SwiperSlide>
+  ))}
+</Swiper>
+
+
+
 
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full keffiyeh-pattern" aria-hidden="true" />

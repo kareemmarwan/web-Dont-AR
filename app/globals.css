@@ -1,9 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  font-family: 'Cairo', sans-serif !important;
+
   /* Updated color tokens to match Palestinian visual identity */
   --background: #ffffff;
   --foreground: #000000;
@@ -76,7 +79,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'Cairo', system-ui, sans-serif;
+
   --font-mono: var(--font-geist-mono);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,6 +126,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Cairo', system-ui, sans-serif;
+
   }
 
   /* Added RTL support for Arabic */
