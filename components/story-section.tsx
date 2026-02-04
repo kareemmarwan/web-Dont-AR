@@ -222,9 +222,12 @@ export function StorySection() {
         <Image
           src={image.src}
           alt={image.alt}
+          // fill
+          // className="object-cover rounded-lg"
+          // sizes="(max-width: 768px) 100vw, 400px"
           fill
-          className="object-cover rounded-lg"
-          sizes="(max-width: 768px) 100vw, 400px"
+          className="object-cover w-full h-full rounded-lg"
+          sizes="100vw"
         />
       </div>
     </SwiperSlide>
